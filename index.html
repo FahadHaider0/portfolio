@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fahad Haider — Fullstack &amp; Mobile Developer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#0E1A24;
+    --panel:#152530;
+    --panel-2:#0F2029;
+    --line:#2A4150;
+    --paper:#D9E6ED;
+    --paper-dim:#7E97A3;
+    --signal:#FFB020;
+    --signal-dim:#8a6a2c;
+    --ok:#6FCF97;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    *{animation-duration:0.001ms !important; transition-duration:0.001ms !important;}
+  }
+  body{
+    margin:0;
+    background:var(--ink);
+    color:var(--paper);
+    font-family:'IBM Plex Sans', sans-serif;
+    line-height:1.5;
+    background-image:
+      linear-gradient(var(--line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--line) 1px, transparent 1px);
+    background-size: 48px 48px;
+    background-position: -1px -1px;
+    background-attachment: fixed;
+  }
+  a{color:var(--paper);}
+  .mono{font-family:'IBM Plex Mono', monospace;}
+  .wrap{max-width:1040px; margin:0 auto; padding:0 24px;}
+
+  /* corner registration marks */
+  .reg{position:relative;}
+  .reg::before, .reg::after,
+  .reg .rb1, .reg .rb2{
+    content:"";
+    position:absolute;
+    width:14px; height:14px;
+    border:1.5px solid var(--signal-dim);
+    opacity:0.7;
+  }
+  .reg::before{top:-1px; left:-1px; border-right:none; border-bottom:none;}
+  .reg::after{top:-1px; right:-1px; border-left:none; border-bottom:none;}
+  .reg .rb1{bottom:-1px; left:-1px; border-right:none; border-top:none;}
+  .reg .rb2{bottom:-1px; right:-1px; border-left:none; border-top:none;}
+
+  /* NAV */
+  nav{
+    position:sticky; top:0; z-index:50;
+    background:rgba(14,26,36,0.92);
+    backdrop-filter:blur(6px);
+    border-bottom:1px solid var(--line);
+  }
+  nav .wrap{
+    display:flex; align-items:center; justify-content:space-between;
+    height:60px;
+  }
+  .nav-mark{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:13px; letter-spacing:0.08em;
+    color:var(--paper);
+    text-decoration:none;
+  }
+  .nav-mark span{color:var(--signal);}
+  .nav-links{display:flex; gap:28px; list-style:none; margin:0; padding:0;}
+  .nav-links a{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12px; letter-spacing:0.06em;
+    text-decoration:none; color:var(--paper-dim);
+    transition:color 0.15s ease;
+  }
+  .nav-links a:hover, .nav-links a:focus-visible{color:var(--signal);}
+  @media (max-width:640px){ .nav-links{gap:16px;} .nav-links a{font-size:11px;} }
+
+  /* HERO */
+  .hero{padding:96px 0 64px; border-bottom:1px solid var(--line);}
+  .eyebrow{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12px; letter-spacing:0.14em; color:var(--signal);
+    margin:0 0 18px;
+    display:flex; align-items:center; gap:10px;
+  }
+  .eyebrow::before{content:""; width:22px; height:1px; background:var(--signal);}
+  h1{
+    font-family:'IBM Plex Mono', monospace;
+    font-weight:600;
+    font-size:clamp(36px, 6vw, 64px);
+    letter-spacing:-0.01em;
+    margin:0 0 18px;
+    color:var(--paper);
+  }
+  .tagline{
+    font-size:clamp(16px,2.4vw,20px);
+    color:var(--paper-dim);
+    max-width:640px;
+    margin:0 0 36px;
+  }
+  .tagline strong{color:var(--paper); font-weight:600;}
+
+  .titleblock{
+    border:1px solid var(--line);
+    background:var(--panel);
+    padding:20px 24px;
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:18px;
+    margin-bottom:36px;
+  }
+  @media (max-width:720px){ .titleblock{grid-template-columns:repeat(2,1fr);} }
+  .tb-item .k{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:10px; letter-spacing:0.1em; color:var(--paper-dim);
+    margin-bottom:6px;
+  }
+  .tb-item .v{font-size:13.5px; color:var(--paper); font-weight:500;}
+
+  .cta-row{display:flex; flex-wrap:wrap; gap:12px;}
+  .btn{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:13px; letter-spacing:0.04em;
+    padding:12px 20px;
+    text-decoration:none;
+    border:1px solid var(--signal);
+    color:var(--ink);
+    background:var(--signal);
+    display:inline-flex; align-items:center; gap:8px;
+    transition:transform 0.15s ease, background 0.15s ease;
+  }
+  .btn:hover, .btn:focus-visible{background:#ffc659; transform:translateY(-1px);}
+  .btn.ghost{
+    background:transparent; color:var(--paper); border:1px solid var(--line);
+  }
+  .btn.ghost:hover, .btn.ghost:focus-visible{border-color:var(--paper-dim); background:rgba(255,255,255,0.03);}
+
+  /* SECTION HEADERS */
+  section{padding:72px 0;}
+  section + section{border-top:1px solid var(--line);}
+  .sec-head{display:flex; align-items:baseline; justify-content:space-between; margin-bottom:40px; flex-wrap:wrap; gap:8px;}
+  .sec-head h2{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:clamp(20px,3vw,28px);
+    margin:0; letter-spacing:-0.01em;
+  }
+  .sec-head .count{font-family:'IBM Plex Mono', monospace; font-size:12px; color:var(--paper-dim);}
+
+  /* PROJECT CARDS */
+  .project{
+    padding:28px;
+    margin-bottom:28px;
+    background:var(--panel);
+  }
+  .project-top{
+    display:flex; justify-content:space-between; align-items:flex-start; gap:16px; flex-wrap:wrap;
+    margin-bottom:14px;
+  }
+  .dwg{font-family:'IBM Plex Mono', monospace; font-size:12px; color:var(--signal); letter-spacing:0.08em;}
+  .project h3{font-size:22px; margin:6px 0 4px; font-weight:600;}
+  .project .type{font-family:'IBM Plex Mono', monospace; font-size:11.5px; color:var(--paper-dim); letter-spacing:0.05em; text-transform:uppercase;}
+  .project p.desc{max-width:620px; color:#C4D3DA; margin:14px 0;}
+  .meta-row{display:flex; flex-wrap:wrap; gap:22px; margin:18px 0; padding-top:16px; border-top:1px dashed var(--line);}
+  .meta-item .k{font-family:'IBM Plex Mono', monospace; font-size:10px; letter-spacing:0.1em; color:var(--paper-dim); margin-bottom:4px;}
+  .meta-item .v{font-size:13.5px;}
+  .tags{display:flex; flex-wrap:wrap; gap:8px; margin-top:14px;}
+  .tag{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11px; padding:5px 10px;
+    border:1px solid var(--line); color:var(--paper-dim);
+  }
+  .proj-link{
+    font-family:'IBM Plex Mono', monospace; font-size:13px;
+    color:var(--signal); text-decoration:none; display:inline-flex; align-items:center; gap:6px;
+    margin-top:16px;
+  }
+  .proj-link:hover, .proj-link:focus-visible{text-decoration:underline;}
+  .note{font-family:'IBM Plex Mono', monospace; font-size:11px; color:var(--paper-dim); margin-top:10px;}
+
+  /* NATIVE GRID */
+  .native-grid{display:grid; grid-template-columns:repeat(2,1fr); gap:20px;}
+  @media (max-width:720px){ .native-grid{grid-template-columns:1fr;} }
+  .native-card{
+    background:var(--panel); padding:22px;
+  }
+  .native-card .dwg{display:block; margin-bottom:8px;}
+  .native-card h4{margin:0 0 8px; font-size:17px;}
+  .native-card p{margin:0 0 14px; color:#C4D3DA; font-size:14px;}
+  .native-card .tags{margin-top:0;}
+
+  /* SKILLS */
+  .skills-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:1px; background:var(--line); border:1px solid var(--line);}
+  @media (max-width:760px){ .skills-grid{grid-template-columns:repeat(2,1fr);} }
+  .skill-col{background:var(--ink); padding:22px;}
+  .skill-col .k{font-family:'IBM Plex Mono', monospace; font-size:11px; letter-spacing:0.1em; color:var(--signal); margin-bottom:12px;}
+  .skill-col ul{list-style:none; margin:0; padding:0;}
+  .skill-col li{font-size:14px; padding:5px 0; color:var(--paper);}
+
+  /* CONTACT / FOOTER */
+  footer{padding:72px 0 56px; border-top:1px solid var(--line);}
+  .contact-block{
+    background:var(--panel); padding:40px; text-align:left;
+  }
+  .contact-block h2{font-family:'IBM Plex Mono', monospace; font-size:clamp(22px,3.6vw,32px); margin:0 0 12px;}
+  .contact-block p{color:var(--paper-dim); max-width:520px; margin:0 0 28px;}
+  .contact-links{display:flex; flex-wrap:wrap; gap:14px;}
+  .foot-meta{
+    margin-top:40px; display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px;
+    font-family:'IBM Plex Mono', monospace; font-size:11px; color:var(--paper-dim);
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a href="#top" class="nav-mark">FH<span>/</span>BUILD-SPEC</a>
+    <ul class="nav-links">
+      <li><a href="#work">Featured Work</a></li>
+      <li><a href="#native">Native Builds</a></li>
+      <li><a href="#stack">Stack</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<div id="top"></div>
+
+<section class="hero">
+  <div class="wrap">
+    <p class="eyebrow">BUILD SPEC · FULLSTACK &amp; MOBILE DEVELOPER</p>
+    <h1>FAHAD HAIDER</h1>
+    <p class="tagline">I build and ship production software across <strong>web, mobile, and native</strong> —
+      from admin dashboards to App Store releases. 3 years shipping for real teams and real users.</p>
+
+    <div class="titleblock reg">
+      <span class="rb1"></span><span class="rb2"></span>
+      <div class="tb-item">
+        <div class="k">ROLE</div>
+        <div class="v">Fullstack &amp; Mobile Developer</div>
+      </div>
+      <div class="tb-item">
+        <div class="k">BASED</div>
+        <div class="v">Rawalpindi, Pakistan</div>
+      </div>
+      <div class="tb-item">
+        <div class="k">EXPERIENCE</div>
+        <div class="v">3 years, production apps</div>
+      </div>
+      <div class="tb-item">
+        <div class="k">STATUS</div>
+        <div class="v" style="color:var(--ok);">Available for freelance</div>
+      </div>
+    </div>
+
+    <div class="cta-row">
+      <a class="btn" href="mailto:fahadhaider04@gmail.com">Get in touch →</a>
+      <a class="btn ghost" href="#work">View shipped work</a>
+    </div>
+  </div>
+</section>
+
+<section id="work">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Featured Builds — Shipped &amp; Live</h2>
+      <span class="count">03 PROJECTS</span>
+    </div>
+
+    <!-- Project 1 -->
+    <div class="project reg">
+      <span class="rb1"></span><span class="rb2"></span>
+      <div class="project-top">
+        <div>
+          <div class="dwg">DWG-01</div>
+          <h3>Trade Heroes</h3>
+          <div class="type">B2C Service Marketplace — Web</div>
+        </div>
+      </div>
+      <p class="desc">An Australia-wide marketplace connecting homeowners directly with local tradespeople —
+        plumbers, electricians, roofers, and more — for commission-free hiring, without a bidding platform in between.</p>
+      <div class="meta-row">
+        <div class="meta-item">
+          <div class="k">ROLE</div>
+          <div class="v">Fullstack developer, core team</div>
+        </div>
+        <div class="meta-item">
+          <div class="k">BUILT</div>
+          <div class="v">Admin dashboard, service-provider dashboard &amp; backend API</div>
+        </div>
+      </div>
+      <div class="tags">
+        <span class="tag">React</span>
+        <span class="tag">Node.js</span>
+      </div>
+      <a class="proj-link" href="https://www.tradeheroes.com.au/" target="_blank" rel="noopener">tradeheroes.com.au →</a>
+    </div>
+
+    <!-- Project 2 -->
+    <div class="project reg">
+      <span class="rb1"></span><span class="rb2"></span>
+      <div class="project-top">
+        <div>
+          <div class="dwg">DWG-02</div>
+          <h3>Telefanz</h3>
+          <div class="type">Short-Video Social App — Mobile</div>
+        </div>
+      </div>
+      <p class="desc">A short-form video social app built for a growing creator community, in the same space as TikTok —
+        discovery feed, uploads, and social interaction built for scale.</p>
+      <div class="meta-row">
+        <div class="meta-item">
+          <div class="k">ROLE</div>
+          <div class="v">Frontend / mobile team member</div>
+        </div>
+        <div class="meta-item">
+          <div class="k">BUILT</div>
+          <div class="v">Feature development on the Flutter client</div>
+        </div>
+      </div>
+      <div class="tags">
+        <span class="tag">Flutter</span>
+        <span class="tag">Dart</span>
+      </div>
+      <a class="proj-link" href="https://mawsook.com/" target="_blank" rel="noopener">mawsook.com →</a>
+    </div>
+
+    <!-- Project 3 -->
+    <div class="project reg">
+      <span class="rb1"></span><span class="rb2"></span>
+      <div class="project-top">
+        <div>
+          <div class="dwg">DWG-03</div>
+          <h3>Canyur</h3>
+          <div class="type">Skincare Recommendation App — Mobile</div>
+        </div>
+      </div>
+      <p class="desc">An app that recommends skincare products tailored to a user's skin type and concerns.</p>
+      <div class="meta-row">
+        <div class="meta-item">
+          <div class="k">ROLE</div>
+          <div class="v">App redesign &amp; feature development</div>
+        </div>
+        <div class="meta-item">
+          <div class="k">BUILT</div>
+          <div class="v">Redesigned the experience and shipped new features</div>
+        </div>
+      </div>
+      <a class="proj-link" href="https://canyur.com/" target="_blank" rel="noopener">canyur.com →</a>
+      <div class="note">Site may be temporarily unavailable — happy to walk through this one live on a call.</div>
+    </div>
+  </div>
+</section>
+
+<section id="native">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Native Front-End Builds</h2>
+      <span class="count">CLIENT UI ONLY — NO BACKEND SCOPE</span>
+    </div>
+    <div class="native-grid">
+      <div class="native-card reg">
+        <span class="rb1"></span><span class="rb2"></span>
+        <div class="dwg mono">DWG-04</div>
+        <h4>Communication App</h4>
+        <p>Native client for audio &amp; video calling plus real-time chat.</p>
+        <div class="tags">
+          <span class="tag">Native iOS</span>
+          <span class="tag">Native Android</span>
+        </div>
+      </div>
+      <div class="native-card reg">
+        <span class="rb1"></span><span class="rb2"></span>
+        <div class="dwg mono">DWG-05</div>
+        <h4>Mail App</h4>
+        <p>Native email client interface for iOS and Android.</p>
+        <div class="tags">
+          <span class="tag">Native iOS</span>
+          <span class="tag">Native Android</span>
+        </div>
+      </div>
+      <div class="native-card reg">
+        <span class="rb1"></span><span class="rb2"></span>
+        <div class="dwg mono">DWG-06</div>
+        <h4>VPN App</h4>
+        <p>Native client interface for a consumer VPN app.</p>
+        <div class="tags">
+          <span class="tag">Native iOS</span>
+          <span class="tag">Native Android</span>
+        </div>
+      </div>
+      <div class="native-card reg">
+        <span class="rb1"></span><span class="rb2"></span>
+        <div class="dwg mono">DWG-07</div>
+        <h4>Crypto Exchange App</h4>
+        <p>Native trading interface for a crypto exchange client.</p>
+        <div class="tags">
+          <span class="tag">Native iOS</span>
+          <span class="tag">Native Android</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="stack">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Stack</h2>
+      <span class="count">MATERIALS LIST</span>
+    </div>
+    <div class="skills-grid">
+      <div class="skill-col">
+        <div class="k">FRONTEND</div>
+        <ul>
+          <li>React</li>
+          <li>Next.js</li>
+        </ul>
+      </div>
+      <div class="skill-col">
+        <div class="k">BACKEND</div>
+        <ul>
+          <li>Node.js</li>
+        </ul>
+      </div>
+      <div class="skill-col">
+        <div class="k">DATABASE</div>
+        <ul>
+          <li>MySQL</li>
+        </ul>
+      </div>
+      <div class="skill-col">
+        <div class="k">MOBILE</div>
+        <ul>
+          <li>Flutter</li>
+          <li>Native Android (Java, XML)</li>
+          <li>Native iOS (Swift)</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer id="contact">
+  <div class="wrap">
+    <div class="contact-block reg">
+      <span class="rb1"></span><span class="rb2"></span>
+      <h2>Let's build the next one.</h2>
+      <p>Currently taking on freelance web and mobile projects — booking &amp; service apps, dashboards, and
+        cross-platform builds.</p>
+      <div class="contact-links">
+        <a class="btn" href="mailto:fahadhaider04@gmail.com">fahadhaider04@gmail.com</a>
+        <a class="btn ghost" href="https://www.linkedin.com/in/fahad-haider-590399210/" target="_blank" rel="noopener">LinkedIn profile →</a>
+      </div>
+    </div>
+    <div class="foot-meta">
+      <span>FAHAD HAIDER — FULLSTACK &amp; MOBILE DEVELOPER</span>
+      <span>REV. 2026-07</span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
